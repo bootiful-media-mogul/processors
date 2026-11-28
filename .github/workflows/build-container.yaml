@@ -10,6 +10,10 @@ env:
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
+  # the pipeline repository sends this after it pins a new version of a library this app uses
+  repository_dispatch:
+    types: [ library-released ]
 
 jobs:
   build-and-deploy:
@@ -22,6 +26,7 @@ jobs:
         with:
           gh_token: ${{ env.GH_TOKEN }}
           gh_user: ${{ env.GH_USER }}
+          pin_versions: 'true'
 
       - run: ./mvnw --batch-mode --no-transfer-progress -DskipTests -Pnative native:compile
 
